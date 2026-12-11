@@ -45,7 +45,7 @@
   <body>
     <!-- Buttons to load different documents -->
     <div>
-        <button onclick="loadDocument('/section13/13-1.html')">13.1</button>  
+      <button onclick="loadDocument('./section13/13-1.html')">13.1</button>
     </div>
 
     <!-- Embedded window (iframe) -->
@@ -54,7 +54,12 @@
     <!-- JavaScript to change iframe source -->
     <script>
       function loadDocument(url) {
-        document.getElementById("viewer").src = url;
+        const base =
+          window.location.hostname === "dariapanchuk.github.io"
+            ? "https://dariapanchuk.github.io/zpi-zp41_appRECORD-PanchukDaria_WEB_2026/"
+            : document.baseURI;
+
+        document.getElementById("viewer").src = new URL(url, base).href;
       }
     </script>
   </body>

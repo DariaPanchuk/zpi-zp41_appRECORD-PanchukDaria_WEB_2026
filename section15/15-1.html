@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Embedded Document Viewer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        margin: 10px;
+      }
+
+      #viewer {
+        width: 90%;
+        height: 450px;
+        border: none;
+        border-radius: 5px;
+        background-color: rgb(255, 251, 229);
+      }
+
+      button {
+        padding: 20px 20px;
+        margin: 0 10px 10px 0;
+        font-size: 14px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: rgb(255, 251, 229);
+      }
+
+      button:hover,
+      button:focus {
+        color: #fff;
+        background-color: rgb(162, 143, 237);
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+      }
+
+      img{
+        width: 100%;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Buttons to load different documents -->
+    <div>
+      <img src="./img/15-1.png" alt="Image 1" />
+      <img src="./img/15-2.png" alt="Image 2" />
+      <img src="./img/15-3.png" alt="Image 3" />
+      <img src="./img/15-4.png" alt="Image 4" />
+      <img src="./img/15-5.png" alt="Image 5" />
+    </div>
+
+    <!-- Embedded window (iframe) -->
+    <iframe id="viewer" src="" frameborder="0"></iframe>
+
+    <!-- JavaScript to change iframe source -->
+    <script>
+      function loadDocument(url) {
+        const base =
+          window.location.hostname === "dariapanchuk.github.io"
+            ? "https://dariapanchuk.github.io/zpi-zp41_appRECORD-PanchukDaria_WEB_2026/"
+            : document.baseURI;
+
+        document.getElementById("viewer").src = new URL(url, base).href;
+      }
+    </script>
+  </body>
+</html>

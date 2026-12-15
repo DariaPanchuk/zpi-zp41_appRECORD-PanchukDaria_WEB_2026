@@ -1,0 +1,4 @@
+node_modules/
+.env
+.vscode/
+auto_pages.py

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookFinder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+  <header class="bg-dark text-white py-4 shadow-sm">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <a href="/" class="text-white text-decoration-none fs-3 fw-bold">
+          BookFinder
+        </a>
+
+        <form action="/" method="GET" class="row g-2 flex-grow-1 justify-content-md-end">
+          <div class="col-12 col-md-4">
+            <input
+              type="text"
+              name="author"
+              class="form-control"
+              placeholder="Author (e.g., Tolkien)"
+              value="<%= author %>"
+            >
+          </div>
+          <div class="col-12 col-md-4">
+            <input
+              type="text"
+              name="subject"
+              class="form-control"
+              placeholder="Subject (e.g., fantasy, history)"
+              value="<%= subject %>"
+            >
+          </div>
+          <div class="col-12 col-md-auto">
+            <button type="submit" class="btn btn-primary w-100">Find Books</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-5 flex-grow-1">
+    <% if (error) { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <% if (books === null) { %>
+      <div class="text-center text-muted py-5">
+        <h2 class="h4">Find your next book</h2>
+        <p>Enter the author's name, subject, or both fields above.</p>
+      </div>
+    <% } else if (books.length === 0) { %>
+      <div class="alert alert-warning text-center">
+        No results found for your query. Try changing the author or subject.
+      </div>
+    <% } else { %>
+      <h2 class="h5 text-muted mb-4">
+        Books found: <%= numFound %> (page <%= currentPage %> of <%= totalPages %>)
+      </h2>
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <% books.forEach(book => { %>
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <% if (book.cover_i) { %>
+                <img
+                  src="https://covers.openlibrary.org/b/id/<%= book.cover_i %>-M.jpg"
+                  class="card-img-top"
+                  alt="<%= book.title %>"
+                  style="height: 260px; object-fit: cover;"
+                >
+              <% } else { %>
+                <div class="bg-secondary-subtle d-flex align-items-center justify-content-center text-muted" style="height: 260px;">
+                  No cover available
+                </div>
+              <% } %>
+
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h6 fw-bold"><%= book.title %></h3>
+                <p class="card-text text-muted small mb-1">
+                  <strong>Author:</strong> <%= book.author_name ? book.author_name.join(", ") : "Unknown" %>
+                </p>
+                <% if (book.first_publish_year) { %>
+                  <p class="card-text text-muted small mb-3">
+                    <strong>Year:</strong> <%= book.first_publish_year %>
+                  </p>
+                <% } %>
+
+                <a
+                  href="https://openlibrary.org<%= book.key %>"
+                  target="_blank"
+                  class="btn btn-sm btn-outline-primary mt-auto"
+                >
+                  Details →
+                </a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <% if (totalPages > 1) { %>
+        <nav aria-label="Навігація по сторінках" class="mt-5">
+          <ul class="pagination justify-content-center">
+            <li class="page-item <%= currentPage <= 1 ? 'disabled' : '' %>">
+              <a
+                class="page-link"
+                href="/?author=<%= encodeURIComponent(author) %>&subject=<%= encodeURIComponent(subject) %>&page=<%= currentPage - 1 %>"
+              >
+                ← Previous
+              </a>
+            </li>
+
+            <li class="page-item disabled">
+              <span class="page-link text-dark">
+                <%= currentPage %> / <%= totalPages %>
+              </span>
+            </li>
+
+            <li class="page-item <%= currentPage >= totalPages ? 'disabled' : '' %>">
+              <a
+                class="page-link"
+                href="/?author=<%= encodeURIComponent(author) %>&subject=<%= encodeURIComponent(subject) %>&page=<%= currentPage + 1 %>"
+              >
+                Next →
+              </a>
+            </li>
+          </ul>
+        </nav>
+      <% } %>
+  </main>
+
+  <footer class="bg-dark text-white-50 text-center py-3 mt-auto">
+    <div class="container small">
+      &copy; <%= new Date().getFullYear() %> BookFinder. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

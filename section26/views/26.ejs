@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<h1 class="mb-4">Latest Posts</h1>
+
+<% if (posts.length === 0) { %>
+    <div class="alert alert-info">
+        There are no posts yet.
+        <% if (currentUser) { %>
+            <a href="/newpost" class="alert-link">Create your first post!</a>
+        <% } else { %>
+            <a href="/login" class="alert-link">Log in</a> to write your first post.
+        <% } %>
+    </div>
+<% } else { %>
+  <% posts.forEach(post => { %>
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title h4">
+                <a href="/posts/<%= post.id %>" class="text-decoration-none text-dark">
+                    <%= post.title %>
+                </a>
+            </h2>
+            <p class="card-subtitle mb-2 text-muted small">
+                Author: <strong><%= post.authorName %></strong> | <%= post.date %>
+            </p>
+            <p class="card-text">
+                <%= post.content.length > 150 ? post.content.substring(0, 150) + '...' : post.content %>
+            </p>
+
+            <div class="d-flex gap-2 align-items-center">
+                <a href="/posts/<%= post.id %>" class="btn btn-sm btn-outline-primary">Read more →</a>
+
+                <% if ((!currentUser || currentUser.id !== post.authorId) && typeof pageTitle === 'undefined') { %>
+                    <a href="/author/<%= post.authorId %>" class="btn btn-sm btn-outline-secondary">
+                        More posts by <%= post.authorName %>
+                    </a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+  <% }) %>
+<% } %>
+
+<%- include('partials/footer') %>

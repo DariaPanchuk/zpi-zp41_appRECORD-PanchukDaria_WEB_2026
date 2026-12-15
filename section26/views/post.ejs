@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<div class="card shadow-sm p-4">
+    <h1 class="mb-2"><%= post.title %></h1>
+    <p class="text-muted small mb-4">
+        Author: <strong><%= post.authorName %></strong> | Published: <%= post.date %>
+    </p>
+    
+    <div class="mb-4" style="white-space: pre-wrap; font-size: 1.05rem;"><%= post.content %></div>
+
+    <div class="d-flex gap-2 align-items-center border-top pt-3">
+        <% if (currentUser && currentUser.id === post.authorId) { %>
+            <a href="/editpost/<%= post.id %>" class="btn btn-warning">Edit</a>
+            <form action="/delete/<%= post.id %>" method="POST" onsubmit="return confirm('Delete this post?');">
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+        <% } %>
+        <% if (currentUser && currentUser.id === post.authorId) { %>
+          <a href="/posts" class="btn btn-link ms-auto text-decoration-none">← Back to my posts</a>
+        <% } else { %>
+          <a href="/author/<%= post.authorId %>" class="btn btn-link ms-auto text-decoration-none">
+          ← All posts by <%= post.authorName %>
+        </a>
+        <% } %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

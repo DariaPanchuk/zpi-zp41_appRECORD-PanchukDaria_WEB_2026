@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">My Posts</h1>
+    <a href="/newpost" class="btn btn-primary">+ New post</a>
+</div>
+
+<% if (posts.length === 0) { %>
+    <div class="alert alert-info">
+        You haven't created any posts yet. <a href="/newpost" class="alert-link">Write your first post!</a>
+    </div>
+<% } else { %>
+    <% posts.forEach(post => { %>
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title h4">
+                    <a href="/posts/<%= post.id %>" class="text-decoration-none text-dark">
+                        <%= post.title %>
+                    </a>
+                </h2>
+                <p class="card-subtitle mb-2 text-muted small"><%= post.date %></p>
+                <p class="card-text">
+                    <%= post.content.length > 150 ? post.content.substring(0, 150) + '...' : post.content %>
+                </p>
+
+                <div class="d-flex gap-2 align-items-center pt-2 border-top">
+                    <a href="/posts/<%= post.id %>" class="btn btn-sm btn-outline-primary">View</a>
+                    <a href="/editpost/<%= post.id %>" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="/delete/<%= post.id %>" method="POST" class="d-inline" onsubmit="return confirm('Delete this post?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <% }) %>
+<% } %>
+
+<%- include('partials/footer') %>

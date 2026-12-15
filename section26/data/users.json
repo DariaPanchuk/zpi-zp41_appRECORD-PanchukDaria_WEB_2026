@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "username": "Alastar",
+    "password": "$2b$10$kb1MTlEVEs0O6AO/990AuOBsLsBLzS3WDuTgeq.ccoLh1TQpFEDRO"
+  },
+  {
+    "id": 2,
+    "username": "Harry Potter",
+    "password": "$2b$10$dckDWp6lvGLKBybj5tbH/OSy3WYVI.D7J6kKsulHgTo9GVVVYw9Eq"
+  },
+  {
+    "id": 3,
+    "username": "Hermione Granger",
+    "password": "$2b$10$mSMJ43TrJp.qcnNlqqpZgeRGC5ymmMyvhj0NwXRP1Kynm1KMCeofy"
+  },
+  {
+    "id": 4,
+    "username": "Ron Weasley",
+    "password": "$2b$10$HVS17zvQJDeglswdXiSUteoLtvMlUNB4Tf8RDbFfQNkWjDeXQAwIe"
+  },
+  {
+    "id": 5,
+    "username": "Luna Lovegood",
+    "password": "$2b$10$xV9hQrBTZbFf3WW8YGSf1e31/V7.YloQ75sh6f67ohGVzYd89ZLMe"
+  }
+]

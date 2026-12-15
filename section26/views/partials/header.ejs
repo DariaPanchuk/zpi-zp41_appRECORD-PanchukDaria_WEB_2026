@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HiBlogger</title>
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">HiBlogger</a>
+            <div class="d-flex align-items-center gap-2">
+                <% if (currentUser) { %>
+                    <span class="text-light me-2 small">Hello, <strong><%= currentUser.username %></strong></span>
+                    <a href="/posts" class="btn btn-outline-info btn-sm">My posts</a>
+                    <a href="/newpost" class="btn btn-primary btn-sm">New post</a>
+                    <form action="/logout" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                    </form>
+                <% } else { %>
+                    <a href="/login" class="btn btn-outline-light btn-sm">Login</a>
+                    <a href="/register" class="btn btn-primary btn-sm">Register</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container flex-grow-1" style="max-width: 800px;">

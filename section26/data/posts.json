@@ -1,0 +1,34 @@
+[
+  {
+    "id": 4,
+    "title": "Life, Magic and Chocolate Frogs",
+    "content": "Blimey! I never thought I'd be writing a blog, but Hermione says it might be a good way to share my experiences. Harry seems to think it's a decent idea too, so here goes nothing.\r\n\r\nGrowing up in a large wizarding family certainly wasn't boring. Between my brothers' pranks, Mum's endless worries, and Dad's obsession with Muggle inventions, there was always something happening at the Burrow.\r\n\r\nThen came Hogwarts, where things got considerably more complicated. Giant spiders, dangerous adventures, and saving the wizarding world weren't exactly what I had in mind when I started school.",
+    "date": "15.12.2026",
+    "authorId": 4,
+    "authorName": "Ron Weasley"
+  },
+  {
+    "id": 3,
+    "title": "Beyond the Books: My Magical Journey",
+    "content": "Hello, everyone!\r\n\r\nI've always believed that knowledge is one of the most powerful tools we possess. However, my years at Hogwarts have taught me that there are some things even the most comprehensive library cannot teach you.\r\n\r\nBeing a Muggle-born witch has given me a unique perspective on both the magical and non-magical worlds. From learning my first spell to facing extraordinary challenges alongside Harry and Ron, my journey has been anything but ordinary.",
+    "date": "15.12.2026",
+    "authorId": 3,
+    "authorName": "Hermione Granger"
+  },
+  {
+    "id": 2,
+    "title": "Life Beyond the Cupboard Under the Stairs",
+    "content": "If someone had told me years ago that I would become a wizard, attend Hogwarts, and have a life full of magical adventures, I probably wouldn't have believed them.\r\n\r\nGrowing up with the Dursleys, I never imagined that there was an entire world hidden beyond the ordinary one. Discovering magic changed everything, bringing incredible friendships, unexpected challenges, and more danger than I would have liked.",
+    "date": "15.12.2026",
+    "authorId": 2,
+    "authorName": "Harry Potter"
+  },
+  {
+    "id": 1,
+    "title": "A Retired Auror's Notes",
+    "content": "Apparently, keeping a blog is what people do these days. Personally, I think writing down your thoughts for everyone to read is a questionable security practice, but here we are.\r\n\r\nFor those who don't know me, I'm Alastor Moody, a retired Auror and former member of the Department of Magical Law Enforcement. I've spent most of my life fighting Dark Wizards, investigating suspicious magical activity, and dealing with the consequences of other people's stupidity.\r\n\r\nRetirement hasn't made me any less suspicious!",
+    "date": "15.12.2026",
+    "authorId": 1,
+    "authorName": "Alastar"
+  }
+]

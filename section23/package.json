@@ -1,0 +1,16 @@
+{
+  "name": "learning-npm",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "23.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "inquirer": "^16.0.0",
+    "qr-image": "^3.2.0"
+  }
+}

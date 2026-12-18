@@ -1,0 +1,59 @@
+<%- include('partials/header.ejs'); -%>
+
+<div class="box heading-flex" id="heading">
+  <h1><%= listTitle %></h1>
+  <form class="logout-form" action="/logout" method="post">
+    <button class="logout-btn" type="submit">Logout</button>
+  </form>
+</div>
+
+<div class="box">
+  <% for (let item of listItems) { %>
+    <div class="item">
+      <form action="/delete" method="post">
+        <input type="checkbox" onchange="this.form.submit()" name="deleteItemId" value="<%= item.id %>">
+      </form>
+
+      <div id="title<%= item.id %>" class="item-content">
+        <p><%= item.title %></p>
+        <span class="item-dates">
+          Created: <%= item.created_at %>
+          <% if (item.deadline_formatted) { %>
+            | Deadline: <span class="deadline-date"><%= item.deadline_formatted %></span>
+          <% } %>
+        </span>
+      </div>
+
+      <form class="edit" action="/edit" method="post">
+        <input type="hidden" name="updatedItemId" value="<%= item.id %>">
+        <input id="input<%= item.id %>" type="text" name="updatedItemTitle" value="<%= item.title %>" autocomplete="off" hidden="true" />
+        <input id="deadline<%= item.id %>" class="date-input" type="date" name="updatedItemDeadline" value="<%= item.deadline_raw || '' %>" hidden="true" />
+        <button id="done<%= item.id %>" class="edit" type="submit" hidden>
+          <img class="icon" src="/assets/icons/check-solid.svg" alt="tick image">
+        </button>
+      </form>
+
+      <button id="edit<%= item.id %>" class="edit" onclick="handler('<%= item.id %>')">
+        <img class="icon" src="/assets/icons/pencil-solid.svg" alt="pencil image">
+      </button>
+    </div>
+  <% } %>
+
+  <form class="item add-form" action="/add" method="post">
+    <input type="text" name="newItem" placeholder="New Task" autocomplete="off" autofocus="true" required />
+    <input class="date-input" type="date" name="deadline" title="Deadline" />
+    <button class="add" type="submit" name="list" value="<%= listTitle %>">+</button>
+  </form>
+</div>
+
+<script>
+  function handler(id) {
+    document.getElementById("title" + id).setAttribute("hidden", true);
+    document.getElementById("edit" + id).setAttribute("hidden", true);
+    document.getElementById("done" + id).removeAttribute("hidden");
+    document.getElementById("input" + id).removeAttribute("hidden");
+    document.getElementById("deadline" + id).removeAttribute("hidden");
+  }
+</script>
+
+<%- include('partials/footer.ejs'); -%>

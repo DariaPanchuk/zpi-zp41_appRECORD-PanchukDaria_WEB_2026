@@ -1,0 +1,21 @@
+{
+  "name": "section30",
+  "version": "1.0.0",
+  "description": "",
+  "main": "30.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "body-parser": "^2.4.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "morgan": "^1.12.1"
+  }
+}

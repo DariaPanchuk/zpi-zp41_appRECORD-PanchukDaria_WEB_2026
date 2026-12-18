@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capital City Quiz</title>
+  <link rel="stylesheet" href="/styles/capitals.css">
+</head>
+
+<body id="app">
+  <form class="container" action="/capitals/submit" method="post">
+    <div class="horizontal-container">
+      <h3>
+        Total Score:
+        <span id="score">
+          <%= locals.totalScore ? totalScore : "0" %>
+        </span>
+      </h3>
+      <a href="/flags" class="switch-button">Flag Quiz →</a>
+    </div>
+
+    <% if (locals.wasCorrect === false) { %>
+      <div class="game-over-container">
+        <h2 class="game-over-text">Game Over!</h2>
+        <a href="/" class="restart-button-inline">Restart Game</a>
+      </div>
+    <% } else { %>
+      <h1 id="countryName">
+        <%= question.country %>
+      </h1>
+      <div class="answer-container">
+        <input type="text" name="answer" id="userInput" placeholder="Enter the capital" autofocus autocomplete="off">
+      </div>
+      <button type="submit">SUBMIT
+        <% if (locals.wasCorrect) { %>
+          <span class="checkmark">✔</span>
+        <% } %>
+      </button>
+    <% } %>
+  </form>
+</body>
+
+</html>
